@@ -1,0 +1,128 @@
+No,itemId,itemName,nameJP,nameTrans,itemType,itemSubtype,buttonType,dataType,required,format,minLength,maxLength,defaultValue,validationNote,description,userAction,transitionNote,databaseTable,databaseColumn,databaseNote,qa
+"A","I1002:12682;1002:12500","Title","リンク追加タイトル","Add Link Title","label","","","","false","","","","","","Purpose and Context
+Title label displayed at the top of the ""Add link"" dialog.
+
+Display Elements:
+  - Label: Text ""Thêm đường dẫn"" (Add link)
+
+Function & Logic:
+  - Static: Display only; no user interaction.","","","","","",""
+"B","I1002:12682;1002:12501","Text","テキスト入力グループ","Text Input Group","text_form","","","string","true","none","1","100","","- Condition: Input is empty
+  Error: ""This field is required.""
+- Condition: Input contains only whitespace
+  Error: ""Please enter valid text content.""
+- Condition: Length exceeds 100 characters
+  Error: ""Text must not exceed 100 characters.""","Purpose and Context
+Container for the ""Text"" input field where users type the display text for the hyperlink.
+
+Display Elements:
+  - Label: Text ""Nội dung"" (Content)
+  - Input box: Text field for entering link display text
+  - Children: Label (B.1) and Text box (B.2)
+
+Function & Logic:
+  - Input: Type the display text for the hyperlink.
+  - Validation: Check length 1-100 characters; reject whitespace-only input.","on_click","","","","","- What is the placeholder text for this field (if any)?
+- Should the field auto-trim leading/trailing whitespace on blur?"
+"B.1","I1002:12682;1002:12502","Title","テキストラベル","Text Label","label","","","","false","","","","","","Purpose and Context
+Label for the ""Text"" input field in the ""Add link"" dialog.
+
+Display Elements:
+  - Label: Text ""Nội dung"" (Content)
+
+Function & Logic:
+  - Click: Moves focus to the corresponding input field (B.2).","","","","","",""
+"B.2","I1002:12682;1002:12503","Text box","テキスト入力欄","Text Input Field","text_form","","","string","true","none","1","100","","- Condition: Input is empty
+  Error: ""This field is required.""
+- Condition: Input contains only whitespace
+  Error: ""Please enter valid text content.""
+- Condition: Length exceeds 100 characters
+  Error: ""Text must not exceed 100 characters.""","Purpose and Context
+Text input field for entering the display text of the hyperlink.
+
+Display Elements:
+  - Input box: Single-line text field
+
+Function & Logic:
+  - Input: Type display text for the hyperlink.
+  - Focus: Shows highlight border when focused.
+  - Blur: Validates input length and content.","on_click","","","","","- What is the placeholder text for this field (if any)?
+- Should the field auto-trim leading/trailing whitespace on blur?"
+"C","I1002:12682;1002:12652","Link","リンク入力グループ","Link Input Group","text_form","","","string","true","https://<domain>/<path>","5","2048","","- Condition: Input is empty
+  Error: ""This field is required.""
+- Condition: Input is not a valid URL format (http/https)
+  Error: ""Please enter a valid URL (e.g. https://example.com).""
+- Condition: Length is less than 5 characters
+  Error: ""URL must be at least 5 characters.""
+- Condition: Length exceeds 2048 characters
+  Error: ""URL must not exceed 2048 characters.""","Purpose and Context
+Container for the ""Link"" input field where users enter the URL for the hyperlink.
+
+Display Elements:
+  - Label: Text ""URL""
+  - Input box: Text field for entering URL
+  - Children: Label (C.1) and Text box (C.2)
+
+Function & Logic:
+  - Input: Type the URL for the hyperlink.
+  - Blur: Validates URL format (http/https) and length 5-2048 characters.","on_click","","","","","- Should the URL field auto-prepend ""https://"" if the user omits the protocol?
+- Are relative URLs allowed or only absolute URLs?"
+"C.1","I1002:12682;1002:12653","Title","リンクラベル","Link Label","label","","","","false","","","","","","Purpose and Context
+Label for the ""Link"" input field in the ""Add link"" dialog.
+
+Display Elements:
+  - Label: Text ""URL""
+
+Function & Logic:
+  - Static: Display only; indicates the URL input field purpose.","","","","","",""
+"C.2","I1002:12682;1002:12654","Text box","リンク入力欄","Link Input Field","text_form","","","string","true","https://<domain>/<path>","5","2048","","- Condition: Input is empty
+  Error: ""This field is required.""
+- Condition: Input is not a valid URL format (http/https)
+  Error: ""Please enter a valid URL (e.g. https://example.com).""
+- Condition: Length is less than 5 characters
+  Error: ""URL must be at least 5 characters.""
+- Condition: Length exceeds 2048 characters
+  Error: ""URL must not exceed 2048 characters.""","Purpose and Context
+Text input field for entering the URL of the hyperlink.
+
+Display Elements:
+  - Input box: Single-line text field
+
+Function & Logic:
+  - Input: Type the URL for the hyperlink.
+  - Focus: Shows highlight border when focused.
+  - Blur: Validates URL format and length.","on_click","","","","","- Should the URL field auto-prepend ""https://"" if the user omits the protocol?
+- Are relative URLs allowed or only absolute URLs?"
+"D","I1002:12682;1002:12543","Button","ボタングループ","Button Group","others","button_group","","","false","","","","","","Purpose and Context
+Container for the Cancel and Save buttons in the ""Add link"" dialog.
+
+Display Elements:
+  - Button ""Hủy"" (Cancel): With X icon
+  - Button ""Lưu"" (Save): With link icon
+  - Children: Cancel button (D.1) and Save button (D.2)
+
+Function & Logic:
+  - Click ""Hủy"": Closes the dialog without saving.
+  - Click ""Lưu"": Validates all fields; if valid saves the link and closes dialog; if invalid shows error messages.","on_click","","","","","- Is there a loading state on the Save button during submission?
+- Is double-click prevention required on the Save button?"
+"D.1","I1002:12682;1002:12544","Button Huỷ","キャンセルボタン","Cancel Button","button","","icon_text","","false","","","","","","Purpose and Context
+Cancel button to dismiss the ""Add link"" dialog without saving changes.
+
+Display Elements:
+  - Button: Text ""Hủy"" (Cancel) with X icon
+
+Function & Logic:
+  - Click: Closes the dialog and discards any input changes.
+  - State: Always enabled.","on_click","Closes the Add link dialog without saving","","","","- Should the Cancel button show a confirmation dialog if the user has unsaved input?"
+"D.2","I1002:12682;1002:12545","Button Lưu","保存ボタン","Save Button","button","","icon_text","","false","","","","","","Purpose and Context
+Save button to validate and submit the hyperlink data.
+
+Display Elements:
+  - Button: Text ""Lưu"" (Save) with link icon
+
+Function & Logic:
+  - Click: Validates Text and URL fields; if both are valid saves the link and closes the dialog; if invalid displays error messages on the respective fields.
+  - State: Disabled when required inputs (Text and URL) are empty or invalid. When both Text and URL are valid; the button is clickable and submits the link data.
+  - Loading: Shows loading indicator during submission.","on_click","Validates and saves the link; closes dialog on success","","","","- Is there a loading state on the Save button during submission?
+- Is double-click prevention required?
+- What is the error behavior if the server returns an error after submission?"
